@@ -20,18 +20,25 @@ router.post("/:productId", async (req, res) => {
             return;
         }
         // 2. NEW: Check if this user already clicked this product in the last 24 hours
-        // (We skip this check if the ID is somehow still "anonymous" to prevent blocking everyone)
+        let duplicateCheck;
         if (userSessionId !== "anonymous") {
-            const duplicateCheck = await database_1.default.query(`SELECT click_id FROM product_clicks 
+            duplicateCheck = await database_1.default.query(`SELECT click_id FROM product_clicks 
          WHERE product_id = $1 
          AND user_session_id = $2 
          AND clicked_at >= NOW() - INTERVAL '24 hours'`, [productId, userSessionId]);
-            // If they already clicked it, return success but don't save to database
-            if (duplicateCheck.rows.length > 0) {
-                console.log(`⏳ Ignored duplicate click from ${userSessionId} for product ${productId}`);
-                res.json({ success: true, message: "Click already recorded recently" });
-                return;
-            }
+        }
+        else {
+            duplicateCheck = await database_1.default.query(`SELECT click_id FROM product_clicks 
+         WHERE product_id = $1 
+         AND user_session_id = 'anonymous'
+         AND ip_address = $2 
+         AND clicked_at >= NOW() - INTERVAL '24 hours'`, [productId, ipAddress]);
+        }
+        // If they already clicked it, return success but don't save to database
+        if (duplicateCheck.rows.length > 0) {
+            console.log(`⏳ Ignored duplicate click from ${userSessionId} (IP: ${ipAddress}) for product ${productId}`);
+            res.json({ success: true, message: "Click already recorded recently" });
+            return;
         }
         // 3. Record the click
         const query = `

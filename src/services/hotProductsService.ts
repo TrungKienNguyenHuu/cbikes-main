@@ -1,4 +1,5 @@
 import { Bike } from "../common/types";
+import { getOrCreateSessionId } from "../utils/session";
 
 interface HotProductFromAPI {
   product_id: string;
@@ -118,16 +119,19 @@ export const recordProductClick = async (
   try {
     const apiURL = process.env.REACT_APP_API_URL;
     const url = `${apiURL}/clicks/${productId}`;
+    
+    // Automatically use the browser's session ID if none was provided
+    const finalSessionId = userSessionId || getOrCreateSessionId();
 
     console.log("📊 Recording product click for:", productId);
     const response = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(userSessionId && { "X-Session-Id": userSessionId }),
+        "X-Session-Id": finalSessionId,
       },
       body: JSON.stringify({
-        userSessionId: userSessionId || "anonymous",
+        userSessionId: finalSessionId,
       }),
     });
 
