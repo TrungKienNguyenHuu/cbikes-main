@@ -10,11 +10,7 @@
       <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/data_cleaning_v2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/Data_cleanning/data_cleaning_v2.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/extracted_data.json" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/standardized_data.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/.env" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/dist/routes/products.d.ts.map" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/routes/products.d.ts.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/dist/routes/products.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/routes/products.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/dist/routes/products.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/routes/products.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/routes/products.ts" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/routes/products.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/priceHistory/PriceHistoryChart.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/priceHistory/PriceHistoryChart.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,7 +155,7 @@
       <workItem from="1782791903763" duration="8715000" />
       <workItem from="1783011817818" duration="882000" />
       <workItem from="1783014944839" duration="1470000" />
-      <workItem from="1783085689622" duration="977000" />
+      <workItem from="1783085689622" duration="2739000" />
     </task>
     <servers />
   </component>

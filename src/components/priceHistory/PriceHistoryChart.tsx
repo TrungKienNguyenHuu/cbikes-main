@@ -65,7 +65,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
   // Chart dimensions
   const width = 600;
   const height = 300;
-  const padding = { top: 20, right: 20, bottom: 40, left: 60 };
+  const padding = { top: 20, right: 20, bottom: 40, left: 100 };
   const chartWidth = width - padding.left - padding.right;
   const chartHeight = height - padding.top - padding.bottom;
 
@@ -73,11 +73,16 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
   const prices = priceHistory.map((p) => p.price);
   const minPrice = Math.min(...prices, currentPrice);
   const maxPrice = Math.max(...prices, currentPrice);
-  const priceRange = maxPrice - minPrice || 1;
-  const pricePadding = priceRange * 0.1;
+  const STEP = 1000000;
+  let yMin = Math.floor(minPrice / STEP) * STEP - STEP;
+  let yMax = Math.ceil(maxPrice / STEP) * STEP + STEP;
 
-  const yMin = minPrice - pricePadding;
-  const yMax = maxPrice + pricePadding;
+  if (yMin === yMax - 2 * STEP) {
+    yMin -= STEP;
+    yMax += STEP;
+  }
+
+  const numSteps = Math.round((yMax - yMin) / STEP);
   const yRange = yMax - yMin;
 
   // Scale functions
@@ -94,7 +99,12 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
     .map((point, index) => {
       const x = scaleX(index);
       const y = scaleY(point.price);
-      return `${index === 0 ? "M" : "L"} ${x} ${y}`;
+      if (index === 0) {
+        return `M ${x} ${y}`;
+      } else {
+        const prevY = scaleY(priceHistory[index - 1].price);
+        return `L ${x} ${prevY} L ${x} ${y}`;
+      }
     })
     .join(" ");
 
@@ -124,11 +134,11 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
           style={{ border: "1px solid #e0e0e0", borderRadius: "4px" }}
         >
           {/* Grid lines */}
-          {Array.from({ length: 5 }).map((_, i) => {
+          {Array.from({ length: numSteps + 1 }).map((_, i) => {
             const y =
               padding.top +
-              (chartHeight / 4) * i;
-            const price = yMax - ((yMax - yMin) / 4) * i;
+              (chartHeight / numSteps) * i;
+            const price = yMax - STEP * i;
             return (
               <g key={`grid-${i}`}>
                 <line
