@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { PriceHistoryPoint } from "../../common/types";
 import { formatVNDLabel } from "../../utils/formatPrice";
 import { PriceDisplay } from "../common/PriceDisplay";
+import React from "react";
 
 const ChartContainer = styled.div`
   background-color: #f9f9f9;
@@ -47,11 +48,27 @@ interface PriceHistoryChartProps {
 }
 
 export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
-  priceHistory,
+  priceHistory: originalPriceHistory,
   currentPrice,
 }) => {
+  let priceHistory = originalPriceHistory ? [...originalPriceHistory] : [];
+  
+  if (priceHistory.length > 0) {
+    const lastPoint = priceHistory[priceHistory.length - 1];
+    const today = new Date();
+    const lastDate = new Date(lastPoint.date);
+    
+    // Add today's point if it's a different day
+    if (lastDate.toDateString() !== today.toDateString() && today > lastDate) {
+      priceHistory.push({
+        date: today.toISOString(),
+        price: lastPoint.price
+      });
+    }
+  }
+
   // Return null if no price history data
-  if (!priceHistory || priceHistory.length === 0) {
+  if (priceHistory.length === 0) {
     return (
       <ChartContainer>
         <ChartTitle>Price History</ChartTitle>
