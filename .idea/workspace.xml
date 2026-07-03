@@ -6,12 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="28e2b920-4343-40b7-8f21-0104008a97b4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/.env" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/Data_cleanning/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Crawler" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/data_cleaning_v2.py" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/Data_cleanning/data_cleaning_v2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Crawler/Main_Crawler/tiki_crawler.py" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/Main_Crawler/tiki_crawler.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/extracted_data.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Crawler/Data_cleanning/standardized_data.json" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/.env" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/routes/clicks.ts" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/routes/clicks.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/hotProductsService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/hotProductsService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/routes/products.d.ts.map" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/routes/products.d.ts.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/routes/products.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/routes/products.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/routes/products.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/routes/products.js.map" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/routes/products.ts" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/routes/products.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +74,7 @@
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_interpreter_path&quot;: &quot;C:/Users/Magie Nguyen/AppData/Roaming/JetBrains/WebStorm2026.1/node/versions/24.15.0/node&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;settings.javascript.runtime&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;,
     &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Magie Nguyen\\Downloads\\cbikes-main\\node_modules\\typescript\\lib&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -155,6 +158,8 @@
       <workItem from="1782749057972" duration="3852000" />
       <workItem from="1782791903763" duration="8715000" />
       <workItem from="1783011817818" duration="882000" />
+      <workItem from="1783014944839" duration="1470000" />
+      <workItem from="1783085689622" duration="977000" />
     </task>
     <servers />
   </component>

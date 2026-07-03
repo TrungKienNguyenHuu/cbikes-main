@@ -180,7 +180,9 @@ router.get("/", async (req, res) => {
           bf.brand_logo_url,
           bf.brand_description,
           MIN(pl.price) as min_price,
-          MAX(pl.last_updated) as last_updated
+          MAX(pl.last_updated) as last_updated,
+          COUNT(DISTINCT pl.platform_id) as sellers_count,
+          COALESCE((array_agg(pl.discount_rate ORDER BY pl.price ASC NULLS LAST, pl.discount_rate DESC NULLS LAST))[1], 0) as lowest_price_discount
         FROM base_filtered bf
         LEFT JOIN product_listings pl ON bf.product_id = pl.product_id
         WHERE 1=1
@@ -214,6 +216,10 @@ router.get("/", async (req, res) => {
           CASE WHEN $8 = 'name-desc' THEN name END DESC,
           CASE WHEN $8 = 'updated-asc' THEN last_updated END ASC NULLS LAST,
           CASE WHEN $8 = 'updated-desc' THEN last_updated END DESC NULLS LAST,
+          CASE WHEN $8 = 'sellers-asc' THEN sellers_count END ASC NULLS LAST,
+          CASE WHEN $8 = 'sellers-desc' THEN sellers_count END DESC NULLS LAST,
+          CASE WHEN $8 = 'discount-asc' THEN lowest_price_discount END ASC NULLS LAST,
+          CASE WHEN $8 = 'discount-desc' THEN lowest_price_discount END DESC NULLS LAST,
           created_at DESC
         LIMIT $9 OFFSET $10
       )
