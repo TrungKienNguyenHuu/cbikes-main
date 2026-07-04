@@ -119,8 +119,7 @@ export const PriceHistoryChart: React.FC<PriceHistoryChartProps> = ({
       if (index === 0) {
         return `M ${x} ${y}`;
       } else {
-        const prevY = scaleY(priceHistory[index - 1].price);
-        return `L ${x} ${prevY} L ${x} ${y}`;
+        return `L ${x} ${y}`;
       }
     })
     .join(" ");
