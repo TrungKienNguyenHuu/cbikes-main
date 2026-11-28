@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import styled from "styled-components";
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Header } from "./components/header/Header";
 import { Filter, FilterSection, FilterSectionTitle } from "./components/filter/Filter";
 import { BikesGrid } from "./components/bikesGrid/BikesGrid";
